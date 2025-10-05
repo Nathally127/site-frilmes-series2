@@ -1,0 +1,259 @@
+
+/* Reseta margens e paddings e define a fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #141414; /* Fundo escuro */
+    color: #f0f0f0; /* Texto claro */
+    line-height: 1.6;
+    padding-bottom: 70px; /* Espaço para o rodapé fixo */
+}
+/* Títulos principais e subtítulos */
+h1, h2 {
+    color: #e50914; /* Cor de destaque (vermelho) */
+    text-align: center;
+    padding: 20px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+h1 {
+    font-size: 2.5em;
+    margin-top: 30px;
+}
+h2 {
+    font-size: 1.8em;
+    border-bottom: 2px solid #282828;
+    margin-bottom: 20px;
+}
+p {
+    margin-bottom: 15px;
+    padding: 0 5%;
+    text-align: justify;
+}
+strong {
+    color: #f5f5f5;
+}
+/* Imagem principal do cabeçalho */
+.pagina-inicial > center img {
+    max-width: 90%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+    margin-bottom: 30px;
+}
+/*ESTILO DO MENU (BOTÕES*/
+#Menu, form[action="botão"] {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que os botões quebrem a linha em telas menores */
+    margin: 20px 0 40px 0;
+    padding: 0 10px;
+}
+button {
+    background-color: Lavender;/* Fundo do botão */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.1s;
+    text-transform: uppercase;
+}
+button:hover {
+    background-color: Thistle;
+    transform: translateY(-2px);
+}
+button:active {
+    background-color:Thistle;
+    transform: translateY(0);
+}
+/*LAYOUT DOS CARDS (FILMES/SÉRIES)*/
+/* Container que organiza os cards - usa CSS Grid para responsividade */
+.cards-container {
+    display: flex;
+    /* Configuração responsiva (minmax) */
+    /* Cria colunas de no mínimo 250px, e no máximo 1 fração do espaço */
+    gap: 15px; /* Espaçamento entre os cards */
+    padding: 20px 5%;
+}
+/* Estilo individual do Card */
+.cards-container > div, .card {
+    background-color: #282828; /* Fundo cinza escuro para o card */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cards-container > div:hover, .card:hover {
+    transform: translateY(-5px); /* Efeito de elevação ao passar o mouse */
+    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.6);
+}
+.cards-container img, .card img {
+    width: 100%; /* Imagem preenche a largura do card */
+    max-width: 200px; /* Limita a largura máxima da imagem */
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+.cards-container h2, .card h2 {
+    color: #ffffff;
+    font-size: 1.4em;
+    margin-top: 0;
+    border-bottom: none;
+    padding: 10px 0;
+}
+.card h1 small {
+    display: block;
+    font-size: 0.9em;
+    color: #aaa;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+/* Sinopse dentro do card */
+.card  div:last-child {
+    text-align: left;
+    font-size: 0.95em;
+    color: #ccc;
+    line-height: 1.4;
+    padding-top: 15px;
+}
+/*SEÇÃO SOBRE NÓS*/
+#sobre-nos {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #1f1f1f;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+#sobre-nos p {
+    padding: 0;
+    margin-bottom: 10px;
+}
+/*FORMULÁRIO DE AVALIAÇÃO*/
+form[action="#"] {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #282828;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+form[action="#"] label {
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #f0f0f0;
+}
+form[action="#"] input[type="text"],
+form[action="#"] input[type="number"],
+form[action="#"] input[type="datetime-local"] {
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #141414;
+    color: #f0f0f0;
+    font-size: 1em;
+}
+form[action="#"] input[type="submit"] {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+form[action="#"] input[type="submit"]:hover {
+    background-color: #ff202c;
+}
+/* Estilo para o campo range e seu valor */
+.range-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+.range-container input[type="range"] {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: #444;
+    border-radius: 5px;
+}
+.range-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e50914;
+    cursor: pointer;
+}
+.range-value {
+    font-weight: bold;
+    color: #e50914;
+    width: 30px;
+    text-align: right;
+}
+/*RODAPÉ*/
+footer {
+    background-color: #0d0d0d;
+    color: #777;
+    text-align: center;
+    padding: 15px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+}
+footer p {
+    margin: 0;
+    padding: 0;
+    font-size: 0.9em;
+}
+/*MEDIA QUERIES (Responsividade para dispositivos menores)*/
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.5em;
+    }
+
+    button {
+        width: 100%; /* Botões ocupam a largura total */
+        margin: 5px 0;
+    }
+
+    .cards-container {
+        /* Em telas muito pequenas, mostra apenas 1 coluna */
+        grid-template-columns: 1fr;
+        padding: 20px 20px;
+    }
+
+    .cards-container > div, .card {
+        padding: 15px;
+    }
+
+    form[action="#"] {
+        margin: 20px 5%;
+        padding: 20px;
+    }
+}
